@@ -1,4 +1,4 @@
-import { useState } from 'react';
+import { useState, lazy, Suspense } from 'react';
 import { BrowserRouter, Routes, Route, Navigate, useLocation } from 'react-router-dom';
 import { motion, AnimatePresence } from 'framer-motion';
 import { TenantProvider } from './context/TenantContext';
@@ -7,18 +7,22 @@ import { ThemeProvider } from './context/ThemeContext';
 import { AuthProvider, useAuth } from './context/AuthContext';
 import { AppShell } from './components/layout/AppShell';
 import { DURATION, EASING, useReducedMotion } from './motion';
-import OverviewPage from './pages/Dashboard';
-import ProductsPage from './pages/Products';
-import InventoryPage from './pages/Inventory';
-import WarehousesPage from './pages/Warehouses';
-import OrdersPage from './pages/Orders';
-import PurchasingPage from './pages/Purchasing';
-import ShipmentsPage from './pages/Shipments';
-import InvoicesPage from './pages/Invoices';
-import AuditPage from './pages/Audit';
-import SettingsPage from './pages/Settings';
+
+// Critical landing and auth routes loaded immediately
 import WelcomePage from './pages/Welcome';
 import LoginPage from './pages/Login';
+
+// Internal authenticated platform pages code-split with lazy loading
+const OverviewPage = lazy(() => import('./pages/Dashboard'));
+const ProductsPage = lazy(() => import('./pages/Products'));
+const InventoryPage = lazy(() => import('./pages/Inventory'));
+const WarehousesPage = lazy(() => import('./pages/Warehouses'));
+const OrdersPage = lazy(() => import('./pages/Orders'));
+const PurchasingPage = lazy(() => import('./pages/Purchasing'));
+const ShipmentsPage = lazy(() => import('./pages/Shipments'));
+const InvoicesPage = lazy(() => import('./pages/Invoices'));
+const AuditPage = lazy(() => import('./pages/Audit'));
+const SettingsPage = lazy(() => import('./pages/Settings'));
 
 import { PageSkeleton } from './components/ui/Skeleton';
 import { ErrorBoundary } from './components/ui/ErrorBoundary';
@@ -44,7 +48,15 @@ function ProtectedRoute({ children, path }) {
         return <AccessDenied currentPath={checkPath} role={role} meta={meta} />;
     }
 
-    return children;
+    return (
+        <Suspense fallback={
+            <div className="min-h-screen bg-slate-50 dark:bg-[#11120D] flex items-center justify-center">
+                <PageSkeleton />
+            </div>
+        }>
+            {children}
+        </Suspense>
+    );
 }
 
 /* Route order used to decide swipe direction */
@@ -145,4 +157,3 @@ export default function App() {
       </BrowserRouter>
     );
 }
-

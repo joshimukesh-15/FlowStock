@@ -32,6 +32,16 @@ Repository: **[https://github.com/joshimukesh-15/FlowStock](https://github.com/j
 
 ## 1. Visual Interface & Screenshots
 
+### Landing Experience & Platform Architecture
+Clean, high-performance landing experience introducing the zero-drift double-entry ledger, sub-second bin sync, and multi-node carrier mesh.
+
+![FlowStock Landing Hero](docs/screenshots/landing-hero.png)
+
+### Multi-Tenant Authentication Portal
+Enterprise JWT-authenticated tenant login portal supporting role-based access control across tenant organizations.
+
+![Authentication Portal](docs/screenshots/login.png)
+
 ### Operations Cockpit & Financial Ledger
 Unified multi-facility executive dashboard featuring real-time inventory valuations, stockout runway alerts, warehouse capacity gauges, and live activity streams.
 
